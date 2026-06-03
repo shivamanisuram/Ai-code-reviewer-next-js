@@ -61,6 +61,8 @@ GITHUB_CLIENT_SECRET="your-github-oauth-client-secret"
 
 This repository includes a GitHub Pages workflow at `.github/workflows/deploy.yml`. After pushing to `main`, GitHub Actions builds a static export and publishes it to GitHub Pages.
 
+GitHub Pages hosts the static showcase page. The Better Auth API route and Prisma server modules remain in the repository for local development or server-capable deployments such as Vercel.
+
 The public URL is:
 
 ```text
