@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ai Code Reviewer Next.js
+
+A recruiter-ready AI code review dashboard built with Next.js, React, Tailwind CSS, Better Auth, and Prisma.
+
+Live demo: [shivamanisuram.github.io/Ai-code-reviewer-next-js](https://shivamanisuram.github.io/Ai-code-reviewer-next-js/)
+
+Repository: [github.com/shivamanisuram/Ai-code-reviewer-next-js](https://github.com/shivamanisuram/Ai-code-reviewer-next-js)
+
+## Highlights
+
+- Modern Next.js App Router project with TypeScript.
+- Polished landing page for presenting the code reviewer concept.
+- GitHub OAuth authentication wiring with Better Auth.
+- Prisma schema and migration for users, sessions, accounts, and verification records.
+- GitHub Pages workflow for a public static demo.
+- shadcn-style UI component foundation for extending the application.
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Prisma 7
+- Better Auth
+- Bun lockfile for dependency reproducibility
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a local environment file:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the development server:
 
-## Learn More
+```bash
+bun run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+DATABASE_URL="postgresql://user:password@host:5432/database"
+BETTER_AUTH_SECRET="replace-with-a-secure-secret"
+BETTER_AUTH_URL="http://localhost:3000"
+GITHUB_CLIENT_ID="your-github-oauth-client-id"
+GITHUB_CLIENT_SECRET="your-github-oauth-client-secret"
+```
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This repository includes a GitHub Pages workflow at `.github/workflows/deploy.yml`. After pushing to `main`, GitHub Actions builds a static export and publishes it to GitHub Pages.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The public URL is:
+
+```text
+https://shivamanisuram.github.io/Ai-code-reviewer-next-js/
+```
+
+If Pages is not already enabled, open the repository on GitHub, go to **Settings > Pages**, and choose **GitHub Actions** as the source.
