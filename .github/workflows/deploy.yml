@@ -22,21 +22,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Prepare static demo
-        run: rm -rf app/api lib/auth.ts lib/db.ts
-
-      - name: Build static site
-        env:
-          GITHUB_PAGES: "true"
-        run: bun run build
+      - name: Build static recruiter demo
+        run: node scripts/build-static-demo.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
